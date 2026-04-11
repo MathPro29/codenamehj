@@ -111,7 +111,7 @@ const mobileOpen = ref(false)
 const navLinks = ref([
   { label: 'หน้าหลัก', href: '/', active: false },
   { label: 'ดูโซน', href: '/zones', active: false },
-  { label: 'รีวิว', href: '#reviews', active: false },
+  { label: 'รีวิว', href: '/underdev', active: false },
 ])
 
 const handleScroll = () => {
