@@ -13,13 +13,21 @@
       <div class="space-y-6">
         <div class="space-y-2">
           <label class="text-sm font-medium text-gray-300 ml-1">อีเมล</label>
-          <input v-model="email" type="email" placeholder="Email" :disabled="loading"
+          <input v-model="email" type="email" placeholder="Email"
+            autocomplete="off"
+            readonly
+            @focus="$event.target.removeAttribute('readonly')"
+            :disabled="loading"
             class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 transition-all disabled:opacity-50">
         </div>
 
         <div class="space-y-2">
           <label class="text-sm font-medium text-gray-300 ml-1">รหัสผ่าน</label>
-          <input v-model="password" type="password" placeholder="Password" :disabled="loading" @keyup.enter="submit"
+          <input v-model="password" type="password" placeholder="Password"
+            autocomplete="off"
+            readonly
+            @focus="$event.target.removeAttribute('readonly')"
+            :disabled="loading" @keyup.enter="submit"
             class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 transition-all disabled:opacity-50">
         </div>
 
@@ -57,10 +65,11 @@ const isError = ref(false)
 const loading = ref(false)
 
 onMounted(() => {
-  message.value = ''
   email.value = ''
   password.value = ''
+  message.value = ''
   isError.value = false
+
   if (user.value) navigateTo('/zones')
 })
 

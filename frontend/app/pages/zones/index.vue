@@ -47,7 +47,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
-
+definePageMeta({ middleware: 'auth' })
 const pillsRef = ref(null)
 
 const scrollPills = (dir) => {
